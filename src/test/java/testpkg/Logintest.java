@@ -37,30 +37,40 @@ public class Logintest extends Baseclass {
         Assert.assertTrue(loginobj.successmsg_mthd().contains("Congratulations"),"Success message not displayed");
                 
        
-        File screenshot = ((TakesScreenshot) driver) .getScreenshotAs(OutputType.FILE);
-        FileHandler.copy(screenshot, new File("./success/successimg.png"));
-               
-
-        
-      
     }
     
     @Test(priority = 2)
+    public void success_mthd() throws IOException, Exception
+    {
+        WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+
+    	wait.until(ExpectedConditions.visibilityOfElementLocated( By.xpath("//*[@id=\"loop-container\"]/div/article/div[1]/h1")));
+        File screenshot = ((TakesScreenshot) driver) .getScreenshotAs(OutputType.FILE);
+        FileHandler.copy(screenshot, new File("./screenshot1/successimg.png"));
+               
+
+        Thread.sleep(3000);
+    }
+    
+    @Test(priority = 3)
     public void logout()
     {
     	loginobj.logout_mthd();
     }
     
-    @Test(priority = 3)
+    @Test(priority = 4)
     public void invalidlogin_mthd() throws Exception
     {
     	  
           
           loginobj.login_mthd("user","password");
           loginobj.submit_mthd();
-                          
+          
+          WebDriverWait wait = new WebDriverWait(driver, Duration.ofSeconds(10));
+          wait.until(ExpectedConditions.visibilityOfElementLocated(By.id("error")));
+         
           File screenshot2 = ((TakesScreenshot) driver).getScreenshotAs(OutputType.FILE);
-          FileHandler.copy(screenshot2,new File("./success/errorimg.png"));
-          System.out.println("Login test completed successfully");
+          FileHandler.copy(screenshot2,new File("./screenshot2/errorimg.png"));
+          
     }
 }
